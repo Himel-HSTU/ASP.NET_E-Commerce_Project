@@ -27,6 +27,16 @@
         </div>
         
 </form> 
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+} @*Previously in new category there was server side validation working
+    after adding this partial validation now the basic range validation is working on client side
+*@
+
+
+
+
 @*
     In label its better to use asp-for tag helper 
     it auto detect the field type weather text or digit or whatever

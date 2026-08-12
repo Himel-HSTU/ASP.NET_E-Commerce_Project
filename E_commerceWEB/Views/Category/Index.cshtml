@@ -1,5 +1,13 @@
 ﻿@model List<Category>
-
+@* @if (TempData["success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>Success!</strong> @TempData["success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+} // this always stays the same what if we need different alert for different pages so we can create a partial view and call it in every page where we need it
+*@
+<partial name="_Notification" /> 
 <div class="container">
     <div class="row pt-2 pb-0 bg-black bg-opacity-50">
         <div class="col-6">
@@ -22,6 +30,7 @@
                 <tr>
                     <th>Category Name</th>
                     <th>Display Order</th>
+                    <th> </th>
                 </tr>
             </thead>
             <tbody>
@@ -30,6 +39,18 @@
                     <tr scope="row">
                         <td>@obj.Name</td>
                         <td>@obj.DisplayOrder</td>
+                        <td >
+                            <div class="w-40 btn-group" role="group">
+                                 <a asp-controller="Category" asp-action="EditCategory" asp-route-id="@obj.Id" class="btn btn-primary mx-2">
+                                    <i class="bi bi-pencil-square"></i> Edit
+                                 </a>
+                            </div>
+                            <div class="w-40 btn-group" role="group">
+                                <a asp-controller="Category" asp-action="DeleteCategory" asp-route-id="@obj.Id" class="btn btn-secondary opacity-75 mx-2">
+                                    <i class="bi bi-trash"></i> Delete
+                                </a>
+                            </div>
+                        </td>
                     </tr>
                 }
             </tbody>
