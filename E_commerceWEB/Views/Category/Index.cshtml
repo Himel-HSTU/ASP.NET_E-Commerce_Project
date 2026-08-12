@@ -1,21 +1,38 @@
 ﻿@model List<Category>
 
+<div class="container">
+    <div class="row pt-2 pb-0 bg-black bg-opacity-50">
+        <div class="col-6">
+            <h2 class="text-secondary">
+                Category List
+            </h2>
+        </div>
+        <div class="col-6 text-end">
+            <h2>
+                <a asp-controller="Category" asp-action="CreateCategory" class="btn btn-primary text-decoration-none">
+                    <i class="bi bi-plus-square"></i> Add New Category
+                </a>
+            </h2>
+        </div>
+    </div>
 
-
-<h1>Welcome to Our Category List :</h1>
-<table class="table-bordered table-striped table-dark" >
-    <thead>
-    <tr>
-        <th>Category Name</th>
-        <th>Display Order</th>
-    </tr>
-    </thead>
-        <tbody>
-        @foreach (var obj in Model){ 
-            <tr scope="row">
-                <td>@obj.Name</td>
-                <td>@obj.DisplayOrder</td>
-            </tr>
-        }
-        </tbody>
-</table>
+    <div class="row pt-3">
+        <table class="table table-bordered table-striped table-dark text-center">
+            <thead>
+                <tr>
+                    <th>Category Name</th>
+                    <th>Display Order</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var obj in Model)
+                {
+                    <tr scope="row">
+                        <td>@obj.Name</td>
+                        <td>@obj.DisplayOrder</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
