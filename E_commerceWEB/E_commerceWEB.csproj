@@ -15,4 +15,10 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\E_Commerce.DataAccess\E_Commerce.DataAccess.csproj" />
+    <ProjectReference Include="..\E_Commerce.Models\E_Commerce.Models.csproj" />
+    <ProjectReference Include="..\E_Commerce.Utility\E_Commerce.Utility.csproj" />
+  </ItemGroup>
+
 </Project>

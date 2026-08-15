@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
-namespace E_commerceWEB.Models
+namespace E_Commerce.Models
 {
     public class Category
     {

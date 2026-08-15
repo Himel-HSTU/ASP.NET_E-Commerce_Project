@@ -1,20 +1,21 @@
-﻿using E_commerceWEB.Data;
-using E_commerceWEB.Models;
+﻿using E_Commerce.DataAccess.Data;
+using E_Commerce.DataAccess.Repository.IRepository;
+using E_Commerce.Models;
 using Microsoft.AspNetCore.Mvc;
 
-namespace E_commerceWEB.Controllers
+namespace E_Commerce.Controllers
 {
     public class CategoryController : Controller
     {
-        private readonly ApplicationDbContext _db;
+        private readonly ICategoryRepository _categoryRepo;
 
-        public CategoryController(ApplicationDbContext db)
+        public CategoryController(ICategoryRepository db)
         {
-            _db = db;
+            _categoryRepo = db;
         }
         public IActionResult Index()
         {
-            List<Category> categoryList = _db.Categories.ToList();
+            List<Category> categoryList = _categoryRepo.GetAll().ToList();
             return View(categoryList);
         }
         public IActionResult CreateCategory() {
@@ -30,8 +31,8 @@ namespace E_commerceWEB.Controllers
             }
             if (ModelState.IsValid)
             {
-                _db.Categories.Add(obj);
-                _db.SaveChanges();
+                _categoryRepo.Add(obj);
+                _categoryRepo.Save();
                 TempData["success"] = "Category Created Successfully";
                 return RedirectToAction("Index", "Category"); // view name,contoller name
             }
@@ -45,9 +46,10 @@ namespace E_commerceWEB.Controllers
             {
                 return NotFound();
             }
-            Category categoryFromDb = _db.Categories.Find(id); // find only works on primary key
-            //Category? categoryFromDb1 = _db.Categories.FirstOrDefault(u=>u.Id==id);
-           // Category? categoryFromDb2 = _db.Categories.Where(u => u.Id == id).FirstOrDefault();
+            Category categoryFromDb = _categoryRepo.Get(u => u.Id == id); 
+            // Find() -> find only works on primary key
+            //Category? categoryFromDb1 = _categoryRepo.GetAll().FirstOrDefault(u=>u.Id==id);
+           // Category? categoryFromDb2 = _categoryRepo.GetAll().Where(u => u.Id == id).FirstOrDefault();
            //last two works on any data field
             if (categoryFromDb== null)
             {
@@ -61,8 +63,8 @@ namespace E_commerceWEB.Controllers
             
             if (ModelState.IsValid)
             {
-                _db.Categories.Update(obj);
-                _db.SaveChanges();
+                _categoryRepo.Update(obj);
+                _categoryRepo.Save();
                 TempData["success"] = "Category Updated Successfully";
                 return RedirectToAction("Index", "Category"); // view name,contoller name
             }
@@ -75,7 +77,7 @@ namespace E_commerceWEB.Controllers
             {
                 return NotFound();
             }
-            Category categoryFromDb = _db.Categories.Find(id);
+            Category categoryFromDb = _categoryRepo.Get(u => u.Id == id);
             if (categoryFromDb == null)
             {
                 return NotFound();
@@ -85,13 +87,13 @@ namespace E_commerceWEB.Controllers
         [HttpPost,ActionName("DeleteCategory")]
         public IActionResult DeleteCategoryPOST(int? id)
         {
-            Category? obj = _db.Categories.Find(id);
+            Category? obj = _categoryRepo.Get(u => u.Id == id);
             if (obj == null)
             {
                 return NotFound();
             }
-            _db.Categories.Remove(obj); 
-            _db.SaveChanges();
+            _categoryRepo.Remove(obj);
+            _categoryRepo.Save();
             TempData["success"] = "Category Deleted Successfully";
             return RedirectToAction("Index", "Category");
         }
