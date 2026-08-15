@@ -2,8 +2,9 @@ using E_Commerce.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
-namespace E_commerceWEB.Controllers
+namespace E_commerceWEB.Areas.Customer.Controllers
 {
+    [Area("Customer")]
     public class HomeController : Controller
     {
         public IActionResult Index()
