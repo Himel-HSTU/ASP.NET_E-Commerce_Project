@@ -67,6 +67,109 @@ namespace E_Commerce.DataAccess.Migrations
                             Name = "Home & Kitchen"
                         });
                 });
+
+            modelBuilder.Entity("E_Commerce.Models.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Author")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ISBN")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<double>("ListPrice")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Price")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Price100")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Price50")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Author = "Robert C. Martin",
+                            Description = "A handbook of agile software craftsmanship, focused on writing readable and maintainable code.",
+                            ISBN = "9780132350884",
+                            ListPrice = 45.0,
+                            Price = 40.0,
+                            Price100 = 30.0,
+                            Price50 = 35.0,
+                            Title = "Clean Code"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Author = "David Thomas, Andrew Hunt",
+                            Description = "Practical tips and techniques for becoming a more effective and adaptable software developer.",
+                            ISBN = "9780135957059",
+                            ListPrice = 50.0,
+                            Price = 45.0,
+                            Price100 = 35.0,
+                            Price50 = 40.0,
+                            Title = "The Pragmatic Programmer"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Author = "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides",
+                            Description = "Elements of reusable object-oriented software, introducing the classic Gang of Four design patterns.",
+                            ISBN = "9780201633610",
+                            ListPrice = 55.0,
+                            Price = 50.0,
+                            Price100 = 40.0,
+                            Price50 = 45.0,
+                            Title = "Design Patterns"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Author = "Kyle Simpson",
+                            Description = "A deep dive into JavaScript's core mechanisms, covering scope, closures, and asynchronous programming.",
+                            ISBN = "9781491924464",
+                            ListPrice = 30.0,
+                            Price = 27.0,
+                            Price100 = 20.0,
+                            Price50 = 24.0,
+                            Title = "You Don't Know JS"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Author = "Abraham Silberschatz, Henry Korth, S. Sudarshan",
+                            Description = "A comprehensive introduction to database systems, covering design, implementation, and management.",
+                            ISBN = "9780078022159",
+                            ListPrice = 65.0,
+                            Price = 60.0,
+                            Price100 = 48.0,
+                            Price50 = 55.0,
+                            Title = "Database System Concepts"
+                        });
+                });
 #pragma warning restore 612, 618
         }
     }
