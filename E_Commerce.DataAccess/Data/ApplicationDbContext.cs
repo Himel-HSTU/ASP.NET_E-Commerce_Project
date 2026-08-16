@@ -30,7 +30,9 @@ namespace E_Commerce.DataAccess.Data
                  ListPrice = 45,
                  Price = 40,
                  Price50 = 35,
-                 Price100 = 30
+                 Price100 = 30,
+                 CategoryID = 3,
+                 ImageUrl = "https://images-na.ssl-images-amazon.com/images/I/41xShlnTZTL._SX374_BO1,204,203,200_.jpg"
              },
              new Product
              {
@@ -42,7 +44,9 @@ namespace E_Commerce.DataAccess.Data
                  ListPrice = 50,
                  Price = 45,
                  Price50 = 40,
-                 Price100 = 35
+                 Price100 = 35,
+                 CategoryID = 2,
+                 ImageUrl = "https://images-na.ssl-images-amazon.com/images/I/41as+WafrFL._SX258_BO1,204,203,200_.jpg"
              },
              new Product
              {
@@ -54,7 +58,9 @@ namespace E_Commerce.DataAccess.Data
                  ListPrice = 55,
                  Price = 50,
                  Price50 = 45,
-                 Price100 = 40
+                 Price100 = 40,
+                 CategoryID = 1,
+                 ImageUrl = "https://images-na.ssl-images-amazon.com/images/I/51kuc0iWoUL._SX258_BO1,204,203,200_.jpg"
              },
              new Product
              {
@@ -66,7 +72,9 @@ namespace E_Commerce.DataAccess.Data
                  ListPrice = 30,
                  Price = 27,
                  Price50 = 24,
-                 Price100 = 20
+                 Price100 = 20,
+                 CategoryID = 1,
+                 ImageUrl = "https://images-na.ssl-images-amazon.com/images/I/51b5YG6Y1rL._SX218_BO1,204,203,200_QL40_FMwebp_.jpg"
              },
              new Product
              {
@@ -78,7 +86,9 @@ namespace E_Commerce.DataAccess.Data
                  ListPrice = 65,
                  Price = 60,
                  Price50 = 55,
-                 Price100 = 48
+                 Price100 = 48,
+                 CategoryID = 4,
+                 ImageUrl = "https://images-na.ssl-images-amazon.com/images/I/51Z0nLAfLmL._SX379_BO1,204,203,200_.jpg"
              }
  );
 

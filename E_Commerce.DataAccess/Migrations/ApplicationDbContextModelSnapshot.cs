@@ -80,11 +80,18 @@ namespace E_Commerce.DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("CategoryID")
+                        .HasColumnType("int");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ISBN")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ImageUrl")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -106,6 +113,8 @@ namespace E_Commerce.DataAccess.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CategoryID");
+
                     b.ToTable("Products");
 
                     b.HasData(
@@ -113,8 +122,10 @@ namespace E_Commerce.DataAccess.Migrations
                         {
                             Id = 1,
                             Author = "Robert C. Martin",
+                            CategoryID = 3,
                             Description = "A handbook of agile software craftsmanship, focused on writing readable and maintainable code.",
                             ISBN = "9780132350884",
+                            ImageUrl = "https://images-na.ssl-images-amazon.com/images/I/41xShlnTZTL._SX374_BO1,204,203,200_.jpg",
                             ListPrice = 45.0,
                             Price = 40.0,
                             Price100 = 30.0,
@@ -125,8 +136,10 @@ namespace E_Commerce.DataAccess.Migrations
                         {
                             Id = 2,
                             Author = "David Thomas, Andrew Hunt",
+                            CategoryID = 2,
                             Description = "Practical tips and techniques for becoming a more effective and adaptable software developer.",
                             ISBN = "9780135957059",
+                            ImageUrl = "https://images-na.ssl-images-amazon.com/images/I/41as+WafrFL._SX258_BO1,204,203,200_.jpg",
                             ListPrice = 50.0,
                             Price = 45.0,
                             Price100 = 35.0,
@@ -137,8 +150,10 @@ namespace E_Commerce.DataAccess.Migrations
                         {
                             Id = 3,
                             Author = "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides",
+                            CategoryID = 1,
                             Description = "Elements of reusable object-oriented software, introducing the classic Gang of Four design patterns.",
                             ISBN = "9780201633610",
+                            ImageUrl = "https://images-na.ssl-images-amazon.com/images/I/51kuc0iWoUL._SX258_BO1,204,203,200_.jpg",
                             ListPrice = 55.0,
                             Price = 50.0,
                             Price100 = 40.0,
@@ -149,8 +164,10 @@ namespace E_Commerce.DataAccess.Migrations
                         {
                             Id = 4,
                             Author = "Kyle Simpson",
+                            CategoryID = 1,
                             Description = "A deep dive into JavaScript's core mechanisms, covering scope, closures, and asynchronous programming.",
                             ISBN = "9781491924464",
+                            ImageUrl = "https://images-na.ssl-images-amazon.com/images/I/51b5YG6Y1rL._SX218_BO1,204,203,200_QL40_FMwebp_.jpg",
                             ListPrice = 30.0,
                             Price = 27.0,
                             Price100 = 20.0,
@@ -161,14 +178,27 @@ namespace E_Commerce.DataAccess.Migrations
                         {
                             Id = 5,
                             Author = "Abraham Silberschatz, Henry Korth, S. Sudarshan",
+                            CategoryID = 4,
                             Description = "A comprehensive introduction to database systems, covering design, implementation, and management.",
                             ISBN = "9780078022159",
+                            ImageUrl = "https://images-na.ssl-images-amazon.com/images/I/51Z0nLAfLmL._SX379_BO1,204,203,200_.jpg",
                             ListPrice = 65.0,
                             Price = 60.0,
                             Price100 = 48.0,
                             Price50 = 55.0,
                             Title = "Database System Concepts"
                         });
+                });
+
+            modelBuilder.Entity("E_Commerce.Models.Product", b =>
+                {
+                    b.HasOne("E_Commerce.Models.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Category");
                 });
 #pragma warning restore 612, 618
         }

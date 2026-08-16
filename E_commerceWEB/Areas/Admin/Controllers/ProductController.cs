@@ -2,6 +2,7 @@
 using E_Commerce.DataAccess.Repository.IRepository;
 using E_Commerce.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace E_commerceWEB.Areas.Admin.Controllers
 {
@@ -17,9 +18,16 @@ namespace E_commerceWEB.Areas.Admin.Controllers
         public IActionResult Index()
         {
             List<Product> productList = _unitOfWork.Product.GetAll().ToList();
+            
             return View(productList);
         }
         public IActionResult CreateProduct() {
+            IEnumerable<SelectListItem> CategoryList = _unitOfWork.Category.GetAll().Select(u => new SelectListItem
+            {
+                Text = u.Name,
+                Value = u.Id.ToString()
+            });
+            ViewBag.CategoryList = CategoryList; // We can use ViewBag,ViewData,TempData to pass data from controller to view
             return View();
 
         }
